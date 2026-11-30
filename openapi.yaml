@@ -1,0 +1,19 @@
+openapi: "3.1.0"
+info:
+  title: SerpAPI extension
+  description: |
+    SerpAPI search enrichment: one search call over SerpAPI's /search.json with the API key the platform binds to the serpapi-api role.
+
+    This package registers no HTTP routes, so `paths` is empty. It is served as sandbox functions,
+    which the platform invokes by name from Workflows (see `x-k9o-functions`).
+  version: "1.0.1"
+  contact: { name: Kilimanjaro, url: https://kilimanjaro.dev }
+
+paths: {}
+
+x-k9o-functions:
+  - name: search
+    runtime: bun
+    tier: sandbox
+    entry_point: src/background.ts
+    description: Runs one SerpAPI search (GET /search.json) with the API key the platform binds to the serpapi-api role.
