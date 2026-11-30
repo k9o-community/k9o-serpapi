@@ -14,7 +14,7 @@ type Call = { role: string; request: SenderRequest };
 const OK_BODY = {
   search_metadata: { id: "s1", status: "Success", created_at: "2026-05-15 10:00:00 UTC", total_time_taken: 0.4 },
   search_parameters: { q: "kilimanjaro platform", engine: "google" },
-  organic_results: [{ position: 1, title: "Kilimanjaro", link: "https://kilimanjaro.dev", snippet: "Sovereign backend." }],
+  organic_results: [{ position: 1, title: "Kilimanjaro", link: "https://example.com", snippet: "Sovereign backend." }],
 };
 
 function fakeSender(reply: Partial<SenderResponse> = {}): { sender: AuthenticatedSender; calls: Call[] } {
