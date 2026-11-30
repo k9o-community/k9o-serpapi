@@ -27,43 +27,16 @@ Before you start, you need:
 
 ### Example
 
-This builds the payload for `search` and reads the result. The gateway supplies the way to invoke a function. It is `snippets/illustrative/search.ts`.
+Run one search. The gateway supplies the way to invoke the function. The full code with error handling is in `snippets/illustrative/search.ts`.
 
 Illustrative: shows the shape of the call. Replace the placeholders for your project.
 
 ```ts
-// The payload for the function `search`, and the handling of its result.
-// The gateway supplies the way to invoke a declared function. This file shows the payload and the result only.
+// payload for search
+{ query: "<search-terms>", num: 5 }
 
-type SearchPayload = {
-  query: string; // not empty
-  engine?: string; // default "google"
-  gl?: string; // country code, default "us"
-  hl?: string; // interface language, default "en"
-  num?: number; // 1 to 100, default 10
-  start?: number; // offset for the next page
-};
-
-type SearchResult = {
-  search_metadata: { id: string; status: string };
-  organic_results?: { position: number; title: string; link: string; snippet?: string }[];
-};
-
-const payload: SearchPayload = { query: "<search-terms>", num: 5 };
-
-function interpret(result: SearchResult): void {
-  for (const hit of result.organic_results ?? []) {
-    console.log(hit.position, hit.title, hit.link);
-  }
-}
-
-// A refusal arrives as an error with a code.
-function interpretError(error: { code?: string; message?: string }): void {
-  console.error(error.code, error.message);
-}
-
-console.log(JSON.stringify(payload));
-export { interpret, interpretError };
+// answer (shortened)
+{ search_metadata: { status: "Success" }, organic_results: [{ position: 1, title: "<title>", link: "<link>" }] }
 ```
 
 For tasks in order, read the [usage guide](usage-guide.md). For more code, see the [snippets](snippets/illustrative/).

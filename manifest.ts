@@ -30,7 +30,7 @@ export const manifest: Manifest = {
   manifest_version: MANIFEST_VERSION_V2_LAUNCH,
   slug: "serpapi",
   name: "SerpAPI",
-  version: "1.0.4",
+  version: "1.0.5",
   publisher: {
     name: "Kilimanjaro",
     url: "https://kilimanjaro.dev"
